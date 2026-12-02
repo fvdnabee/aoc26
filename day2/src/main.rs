@@ -30,7 +30,7 @@ fn calc_distance(position: char, next: char) -> i32 {
 
     let p1 = to_num(position);
     let p2 = to_num(next);
-    modulo(p2 - p1, 6)
+    (p2 - p1).rem_euclid(6)
 }
 
 fn to_num(pos: char) -> i32 {
@@ -43,8 +43,4 @@ fn to_num(pos: char) -> i32 {
         'v' => 6,
         _ => panic!("Invalid pos: {}", pos),
     }
-}
-
-fn modulo(a: i32, b: i32) -> i32 {
-    ((a % b) + b) % b
 }
