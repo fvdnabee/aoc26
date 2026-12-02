@@ -20,7 +20,7 @@ fn main() {
 }
 
 fn read_input(filename: &str) -> String {
-    read_to_string(filename).unwrap() // panic on possible file-reading errors
+    read_to_string(filename).expect("failed to read puzzle input")
 }
 
 fn calc_distance(position: char, next: char) -> i32 {
